@@ -58,6 +58,12 @@ def main():
         print("copy failed: the output does not match entry.png",
               file=sys.stderr)
         return 1
+    with open(target, "rb") as handle:
+        magic = handle.read(8)
+    if magic != b"\x89PNG\r\n\x1a\n":
+        print("copy failed: the output is not a PNG file",
+              file=sys.stderr)
+        return 1
 
     print(target)
     print(_digest(target))
